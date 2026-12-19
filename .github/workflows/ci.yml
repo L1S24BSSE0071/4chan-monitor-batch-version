@@ -26,4 +26,4 @@ jobs:
         shell: cmd
         run: |
           echo https://boards.4chan.org/g/thread/12345678> threads_4chan.txt
-          4chan-threads-monitor.bat --dry-run
+          echo 1| 4chan-threads-monitor.bat --dry-run
