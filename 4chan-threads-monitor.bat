@@ -20,13 +20,16 @@ set NO_PAUSE=0
 set "CYCLES_ARG="
 
 :parse_args
-if /I "%~1"=="--dry-run" ( set DRY_RUN=1 & shift & goto parse_args )
-if /I "%~1"=="--no-pause" ( set NO_PAUSE=1 & shift & goto parse_args )
-if /I "%~1"=="--cycles" ( set "CYCLES_ARG=%~2" & shift & shift & goto parse_args )
+if "%~1"=="" goto args_done
+if /I "%~1"=="--dry-run" set DRY_RUN=1
+if /I "%~1"=="--no-pause" set NO_PAUSE=1
+if /I "%~1"=="--cycles" set "CYCLES_ARG=%~2"
 if /I "%~1"=="--help" goto show_help
 if /I "%~1"=="-h" goto show_help
 if "%~1"=="/?" goto show_help
-if not "%~1"=="" ( shift & goto parse_args )
+shift
+goto parse_args
+:args_done
 
 cls
 powershell -NoProfile -Command "Write-Host '===============================================================================' -ForegroundColor Cyan; Write-Host '             4CHAN THREAD MONITOR v2.0' -ForegroundColor Cyan; Write-Host '===============================================================================' -ForegroundColor Cyan; Write-Host ''; if ($env:DRY_RUN -eq '1') { Write-Host '  [DRY-RUN MODE] No files will be downloaded.' -ForegroundColor Yellow; Write-Host '' }; Write-Host '[STARTUP] Checking gallery-dl...' -ForegroundColor White"
