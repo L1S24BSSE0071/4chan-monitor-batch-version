@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: Help output
         shell: cmd
-        run: 4chan-threads-monitor.bat --help
+        run: call 4chan-threads-monitor.bat --help
       - name: Install gallery-dl
         shell: cmd
         run: pip install gallery-dl
@@ -31,6 +31,6 @@ jobs:
           echo https://boards.4chan.org/g/thread/12345678> threads_4chan.txt
           echo 1> input.txt
           echo x>> input.txt
-          4chan-threads-monitor.bat --dry-run < input.txt > dry-run-output.txt 2>&1
+          call 4chan-threads-monitor.bat --dry-run < input.txt > dry-run-output.txt 2>&1
           type dry-run-output.txt
           findstr /C:"SESSION COMPLETE" dry-run-output.txt
