@@ -140,6 +140,14 @@ Preview what would run without downloading anything. gallery-dl is never called.
 4chan-threads-monitor.bat --help
 ```
 
+### Non-interactive / automation
+Skip the cycle-count prompt and the end-of-session keypress (useful for Task Scheduler and CI):
+```
+4chan-threads-monitor.bat --cycles 5 --no-pause
+4chan-threads-monitor.bat --dry-run --cycles 1 --no-pause
+```
+`--cycles 0` means infinite, same as entering `0` at the prompt.
+
 ### Adding threads while running
 Simply add URLs to `new_4chan.txt` — one per line — at any time. They will be picked up automatically at the start of the next cycle. The inbox is deduplicated against the existing thread list so duplicates are ignored.
 

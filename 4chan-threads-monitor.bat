@@ -16,9 +16,13 @@ set BASE_CYCLE_SLEEP=30
 set MIN_THREAD_SLEEP=3
 set MAX_THREAD_SLEEP=15
 set DRY_RUN=0
+set NO_PAUSE=0
+set "CYCLES_ARG="
 
 :parse_args
 if /I "%~1"=="--dry-run" ( set DRY_RUN=1 & shift & goto parse_args )
+if /I "%~1"=="--no-pause" ( set NO_PAUSE=1 & shift & goto parse_args )
+if /I "%~1"=="--cycles" ( set "CYCLES_ARG=%~2" & shift & shift & goto parse_args )
 if /I "%~1"=="--help" goto show_help
 if /I "%~1"=="-h" goto show_help
 if "%~1"=="/?" goto show_help
@@ -36,7 +40,8 @@ if "!GDL_INSTALLED!"=="" (
         powershell -NoProfile -Command "Write-Host '[WARN] gallery-dl not found in PATH (continuing in DRY-RUN mode).' -ForegroundColor Yellow"
     ) else (
         powershell -NoProfile -Command "Write-Host '[FATAL] gallery-dl not found. Install from https://github.com/mikf/gallery-dl' -ForegroundColor Red"
-        pause & exit /b 1
+        if "!NO_PAUSE!"=="0" pause
+        exit /b 1
     )
 ) else (
     powershell -NoProfile -ExecutionPolicy Bypass -EncodedCommand WwBOAGUAdAAuAFMAZQByAHYAaQBjAGUAUABvAGkAbgB0AE0AYQBuAGEAZwBlAHIAXQA6ADoAUwBlAGMAdQByAGkAdAB5AFAAcgBvAHQAbwBjAG8AbAAgAD0AIABbAE4AZQB0AC4AUwBlAHIAdgBpAGMAZQBQAG8AaQBuAHQATQBhAG4AYQBnAGUAcgBdADoAOgBTAGUAYwB1AHIAaQB0AHkAUAByAG8AdABvAGMAbwBsACAALQBiAG8AcgAgADMAMAA3ADIACgAkAHIAYQB3ACAAPQAgACQAZQBuAHYAOgBHAEQATABfAEkATgBTAFQAQQBMAEwARQBEAC4AVAByAGkAbQAoACkACgBXAHIAaQB0AGUALQBIAG8AcwB0ACAAIgBbAFMAVABBAFIAVABVAFAAXQAgAEkAbgBzAHQAYQBsAGwAZQBkADoAIAAkAHIAYQB3ACIAIAAtAEYAbwByAGUAZwByAG8AdQBuAGQAQwBvAGwAbwByACAARwByAGUAZQBuAAoAJABpAG4AcwB0ACAAPQAgACgAJAByAGEAdwAgAC0AcgBlAHAAbABhAGMAZQAgACcAXgBnAGEAbABsAGUAcgB5AC0AZABsAFwAcwAqACcALAAnACcAKQAuAFQAcgBpAG0AKAApAAoAdAByAHkAIAB7AAoAJAByACAAPQAgAEkAbgB2AG8AawBlAC0AUgBlAHMAdABNAGUAdABoAG8AZAAgAC0AVQByAGkAIAAnAGgAdAB0AHAAcwA6AC8ALwBwAHkAcABpAC4AbwByAGcALwBwAHkAcABpAC8AZwBhAGwAbABlAHIAeQAtAGQAbAAvAGoAcwBvAG4AJwAgAC0AVABpAG0AZQBvAHUAdABTAGUAYwAgADUAIAAtAEUAQQAgAFMAdABvAHAACgAkAGwAYQB0ACAAPQAgACQAcgAuAGkAbgBmAG8ALgB2AGUAcgBzAGkAbwBuAC4AVAByAGkAbQAoACkACgBpAGYAIAAoACQAbABhAHQAIAAtAGUAcQAgACQAaQBuAHMAdAApACAAewAKAFcAcgBpAHQAZQAtAEgAbwBzAHQAIAAiAFsAUwBUAEEAUgBUAFUAUABdACAAZwBhAGwAbABlAHIAeQAtAGQAbAAgAGkAcwAgAHUAcAAgAHQAbwAgAGQAYQB0AGUAIAAoACQAaQBuAHMAdAApAC4AIgAgAC0ARgBvAHIAZQBnAHIAbwB1AG4AZABDAG8AbABvAHIAIABHAHIAZQBlAG4ACgB9ACAAZQBsAHMAZQAgAHsACgBXAHIAaQB0AGUALQBIAG8AcwB0ACAAIgBbAFUAUABEAEEAVABFAF0AIAAgAE4AZQB3ACAAdgBlAHIAcwBpAG8AbgAgAGEAdgBhAGkAbABhAGIAbABlADoAIAAkAGwAYQB0ACAAKAB5AG8AdQAgAGgAYQB2AGUAIAAkAGkAbgBzAHQAKQAiACAALQBGAG8AcgBlAGcAcgBvAHUAbgBkAEMAbwBsAG8AcgAgAFkAZQBsAGwAbwB3AAoAVwByAGkAdABlAC0ASABvAHMAdAAgACIAIAAgACAAIAAgACAAIAAgACAAIABSAHUAbgA6ACAAcABpAHAAIABpAG4AcwB0AGEAbABsACAALQBVACAAZwBhAGwAbABlAHIAeQAtAGQAbAAiACAALQBGAG8AcgBlAGcAcgBvAHUAbgBkAEMAbwBsAG8AcgAgAFkAZQBsAGwAbwB3AAoAfQAKAH0AIABjAGEAdABjAGgAIAB7AAoAVwByAGkAdABlAC0ASABvAHMAdAAgACcAWwBTAFQAQQBSAFQAVQBQAF0AIABDAG8AdQBsAGQAIABuAG8AdAAgAGMAaABlAGMAawAgAGYAbwByACAAdQBwAGQAYQB0AGUAcwAgACgAbgBvACAAaQBuAHQAZQByAG4AZQB0ACAAbwByACAAdABpAG0AZQBvAHUAdAApAC4AJwAgAC0ARgBvAHIAZQBnAHIAbwB1AG4AZABDAG8AbABvAHIAIABHAHIAYQB5AAoAfQA=
@@ -75,9 +80,13 @@ set /a TOTAL_BLOCKED+=0 >nul 2>&1
 set /a TOTAL_FAILED+=0 >nul 2>&1
 set /a TOTAL_UNSUPPORTED+=0 >nul 2>&1
 
-powershell -NoProfile -Command "Write-Host 'How many monitor cycles to run? (0 = infinite)' -ForegroundColor White"
 set "INPUT=0"
-set /p "INPUT=Loop Count: "
+if defined CYCLES_ARG (
+    set "INPUT=!CYCLES_ARG!"
+) else (
+    powershell -NoProfile -Command "Write-Host 'How many monitor cycles to run? (0 = infinite)' -ForegroundColor White"
+    set /p "INPUT=Loop Count: "
+)
 set "INPUT=!INPUT:"=!"
 set "INPUT=!INPUT: =!"
 for /f "delims=0123456789" %%I in ("0!INPUT!") do set "INPUT=0"
@@ -345,7 +354,13 @@ cls
 echo.
 echo  4chan Thread Monitor v2.0
 echo  -------------------------
-echo  USAGE:  4chan-threads-monitor.bat [--dry-run] [--help]
+echo  USAGE:  4chan-threads-monitor.bat [--dry-run] [--cycles N] [--no-pause] [--help]
+echo.
+echo  OPTIONS:
+echo    --dry-run    Preview only, gallery-dl is never called
+echo    --cycles N   Run N cycles without prompting (0 = infinite)
+echo    --no-pause   Do not wait for a keypress at start/end (for automation)
+echo    --help       Show this help
 echo.
 echo  FILES:
 echo    threads_4chan.txt   Thread URLs (one per line)
@@ -355,10 +370,12 @@ echo    pause_4chan.txt     Create to pause, delete to resume
 echo    stats_4chan.txt     All-time session stats
 echo    failures_4chan.txt  Log of all failures and removals
 echo.
-pause & exit /b
+if "!NO_PAUSE!"=="0" pause
+exit /b 0
 
 :end
 echo.
 powershell -NoProfile -Command "Write-Host '===============================================================================' -ForegroundColor Cyan; Write-Host '  SESSION COMPLETE' -ForegroundColor Cyan; Write-Host '===============================================================================' -ForegroundColor Cyan; Write-Host '  Sessions : !TOTAL_SESSIONS!' -ForegroundColor White; Write-Host '  Success  : !TOTAL_SUCCESS!'  -ForegroundColor Green; Write-Host '  404d     : !TOTAL_404!'      -ForegroundColor Yellow; Write-Host '  Blocked  : !TOTAL_BLOCKED!'  -ForegroundColor Yellow; Write-Host '  Failed      : !TOTAL_FAILED!'       -ForegroundColor Red; Write-Host '  Unsupported : !TOTAL_UNSUPPORTED!'  -ForegroundColor Yellow; Write-Host '===============================================================================' -ForegroundColor Cyan; try { [console]::beep(900,200); Start-Sleep -Milliseconds 100; [console]::beep(900,200) } catch {}"
 echo.
-pause >nul
+if "!NO_PAUSE!"=="0" pause >nul
+exit /b 0
