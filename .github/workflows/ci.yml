@@ -4,24 +4,19 @@ on:
   push:
     branches: [main]
   pull_request:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+    branches: [main]
 
 jobs:
-  smoke:
+  smoke-test:
     name: Batch script smoke test
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - name: Check out repository
+        uses: actions/checkout@v4
       - name: Help output
         shell: cmd
-        run: call 4chan-threads-monitor.bat --help
+        run: call 4chan-threads-monitor.bat --no-pause --help
       - name: Install gallery-dl
         shell: cmd
         run: pip install gallery-dl
@@ -29,8 +24,6 @@ jobs:
         shell: cmd
         run: |
           echo https://boards.4chan.org/g/thread/12345678> threads_4chan.txt
-          echo 1> input.txt
-          echo x>> input.txt
-          call 4chan-threads-monitor.bat --dry-run < input.txt > dry-run-output.txt 2>&1
+          call 4chan-threads-monitor.bat --dry-run --cycles 1 --no-pause > dry-run-output.txt 2>&1
           type dry-run-output.txt
           findstr /C:"SESSION COMPLETE" dry-run-output.txt
