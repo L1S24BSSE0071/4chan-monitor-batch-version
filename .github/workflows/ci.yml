@@ -26,4 +26,6 @@ jobs:
         shell: cmd
         run: |
           echo https://boards.4chan.org/g/thread/12345678> threads_4chan.txt
-          echo 1| 4chan-threads-monitor.bat --dry-run
+          (echo 1&echo x)| 4chan-threads-monitor.bat --dry-run > dry-run-output.txt 2>&1
+          type dry-run-output.txt
+          findstr /C:"SESSION COMPLETE" dry-run-output.txt
