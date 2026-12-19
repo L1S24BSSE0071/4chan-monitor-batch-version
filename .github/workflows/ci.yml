@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Batch script smoke test
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Help output
+        shell: cmd
+        run: 4chan-threads-monitor.bat --help
+      - name: Dry run with sample queue
+        shell: cmd
+        run: |
+          echo https://boards.4chan.org/g/thread/12345678> threads_4chan.txt
+          4chan-threads-monitor.bat --dry-run
