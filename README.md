@@ -1,4 +1,8 @@
-# 4chan Thread Monitor
+# 4chan Thread Monitor (Batch Version)
+
+[![CI](https://github.com/L1S24BSSE0071/4chan-monitor-batch-version/actions/workflows/ci.yml/badge.svg)](https://github.com/L1S24BSSE0071/4chan-monitor-batch-version/actions/workflows/ci.yml)
+![Windows](https://img.shields.io/badge/windows-10%2F11-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 > Zero-install Windows batch script that monitors and downloads 4chan threads.  
 > Multi-thread queue, auto dead-removal, retry logic, and persistent stats — powered by [gallery-dl](https://github.com/mikf/gallery-dl).
@@ -303,4 +307,4 @@ No. Stats are written to `stats_4chan.txt` at the end of every complete cycle. C
 
 ## License
 
-MIT
+This project is licensed under the [MIT License](LICENSE).

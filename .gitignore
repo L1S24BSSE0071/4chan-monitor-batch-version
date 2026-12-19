@@ -1,0 +1,15 @@
+# Runtime data files created by the script
+threads_4chan.txt
+new_4chan.txt
+priority_4chan.txt
+pause_4chan.txt
+stats_4chan.txt
+failures_4chan.txt
+log_4chan.txt
+
+# Downloaded media
+gallery-dl/
+
+# OS files
+.DS_Store
+Thumbs.db
